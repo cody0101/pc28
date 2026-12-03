@@ -1,4 +1,46 @@
+### 项目说明
 
+telegram PC28 机器人。基于 Laravel 9 + [Nutgram] 的 Telegram 群聊彩票机器人，
+用户在群内按格式发消息下注，机器人自动开盘、封盘、抓取开奖、结算派彩，并通过 Dcat Admin 后台管理。
+
+#### 技术栈
+
+| 组件 | 版本/说明 |
+|------|-----------|
+| PHP | ^8.2（需 `bcmath`、`curl`、`zip`、`gd` 扩展） |
+| Laravel | ^9.19 |
+
+#### 环境要求与配置
+
+1. 安装依赖：
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+2. 配置 `.env` 关键项：
+
+| 变量 | 说明 |
+|------|------|
+| `DB_*` | MySQL 连接，库需先导入 `pc28.sql` 并执行迁移 |
+| `BASE_BOT_URL` | Telegram API 地址，默认 `https://api.telegram.org`，走代理时改这里 |
+| `API_PC28_URL` | 开奖接口，默认 `https://pc28.help/api/kj.json?nbr=1` |
+| `API_BET_HOST` | 第三方下单域名，留空则关闭自动下单 |
+| `API_TRONSCAN_URL` / `API_BTC_CHAIN_URL` | 链上充值查询接口 |
+| `RECHARGE_ADDR` / `TRON_KEY` / `VALID_TIME` | TRC20 收款地址、API Key、充值有效秒数 |
+| `ADMIN_HTTPS` | 后台走 https 时设为 `true` 并去掉注释 |
+
+
+
+
+#### 支持的玩法
+
+两面（大小单双）、复式（大单小双等）、特殊（对子/顺子/豹子/极大/极小）、点杀（押具体特码），
+可一条消息下多注，例如：`大200 小单100 对子50 100押3`。详细赔率见下文。
+
+---
 
 ### PC28 玩法说明
 
@@ -101,7 +143,9 @@
 
 2. 向 @BotFather 发送指令 /newbot ，申请建立一个新的机器人。
 
-3. 输入用户名后， 机器人就申请成功了。 如果你只是要一个可以用的机器人， 到这步就够了。 其中的 bot token: 1287833603:AAGmx9hQq6ViT3km0_77z8psBGqUKfdpSHY 是最重要的部分， 不要让人看到， 否则别人可以控制你的机器人。
+3. 输入用户名后，机器人就申请成功了。如果你只是要一个可以用的机器人，到这步就够了。其中的 bot token 是最重要的部分，**不要让人看到**，否则别人可以控制你的机器人。
+
+> ⚠️ 拿到 token 后填入后台「机器人」模块或配置文件，切勿写进代码、README 或提交到版本库。
 
 
 ### 设置快捷命令：
@@ -117,7 +161,7 @@ start - 开始游戏
 
 help - 帮助
 
->有问题联系 [@cody](https://t.me/cody777) (不常登，请耐心等候)
+>有问题联系 [@cody777](https://t.me/cody777) (不常登，请耐心等候)
 
 
 
